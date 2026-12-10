@@ -225,6 +225,7 @@ func decodeConfigFile[T network.APConfig | network.SwitchConfig | network.Comman
 	path string,
 	config *T,
 ) error {
+	// #nosec G703 -- path is the operator-supplied CLI configuration file flag
 	file, err := os.Open(filepath.Clean(path))
 	if err != nil {
 		return errors.New("cannot read configuration file")
@@ -283,6 +284,7 @@ func applyTyped(
 	var err error
 	var token network.PreviewToken
 	if tokenFile != "" {
+		// #nosec G703 -- tokenFile is the operator-supplied CLI preview token file flag
 		data, readErr := os.ReadFile(filepath.Clean(tokenFile))
 		if readErr != nil {
 			return errors.New("cannot read preview token file")

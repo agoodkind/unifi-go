@@ -25,6 +25,8 @@ const (
 	csrfHeader       = "X-Csrf-Token"
 )
 
+var errInvalidPathSegment = errors.New("controller path contains traversal segment")
+
 // Record is one controller record with its fields left as received.
 type Record map[string]json.RawMessage
 
@@ -325,7 +327,11 @@ func (client *Client) send(
 	path string,
 	body []byte,
 ) (*http.Response, error) {
-	target := client.base.JoinPath(path)
+	target, err := joinEscapedPath(client.base, path)
+	if err != nil {
+		return nil, err
+	}
+
 	var reader io.Reader
 	if body != nil {
 		reader = bytes.NewReader(body)
@@ -381,4 +387,24 @@ func decodeEnvelope(response *http.Response) ([]json.RawMessage, error) {
 func failure(message string, err error) error {
 	slog.Error(message, slog.String("error", err.Error()))
 	return fmt.Errorf("%s: %w", message, err)
+}
+
+func joinEscapedPath(base *url.URL, escapedPath string) (*url.URL, error) {
+	target := *base
+	result := &target
+
+	for segment := range strings.SplitSeq(strings.TrimPrefix(escapedPath, "/"), "/") {
+		decoded, err := url.PathUnescape(segment)
+		if err != nil {
+			return nil, failure("decode controller path segment", err)
+		}
+
+		if decoded == "." || decoded == ".." {
+			return nil, failure("validate controller path segment", errInvalidPathSegment)
+		}
+
+		result = result.JoinPath(url.PathEscape(decoded))
+	}
+
+	return result, nil
 }

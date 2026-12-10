@@ -117,6 +117,7 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 		Port:         nil,
 	}
 	if args[0] == "send" || args[0] == "adopt" {
+		// #nosec G703 -- commandFile is the operator-supplied CLI flag path
 		data, err := os.ReadFile(filepath.Clean(*commandFile))
 		if err != nil {
 			return failure("read command file", err)
