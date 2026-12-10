@@ -53,9 +53,13 @@ type syncOptions struct {
 // The first argument selects pull or push. A dry run prints proposed changes
 // without updating destination records.
 //
-// For example:
+// Example:
 //
-//	err := Run(ctx, args, output)
+//	var out bytes.Buffer
+//	if err := Run(ctx, []string{"pull", "--dry-run"}, &out); err != nil {
+//		return err
+//	}
+//	fmt.Println(out.String())
 func Run(ctx context.Context, args []string, output io.Writer) error {
 	if len(args) == 0 {
 		return errDirection
@@ -446,9 +450,10 @@ func destinationName(direction syncDirection) string {
 //
 // The returned error wraps the original error for callers that inspect it.
 //
-// For example:
+// Example:
 //
-//	err = Failure("read controller records", err)
+//	err := Failure("read controller records", io.EOF)
+//	fmt.Println(err) // read controller records: EOF
 func Failure(message string, err error) error {
 	slog.Error(message, slog.String("error", err.Error()))
 
