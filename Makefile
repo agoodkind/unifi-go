@@ -32,4 +32,4 @@ GO_MK_MODULES := go-build.mk go-release.mk
 # then refresh consumer copies (one-off cp; not enshrined as infrastructure).
 include bootstrap.mk
 
-.DEFAULT_GOAL := check
+.DEFAULT_GOAL := help

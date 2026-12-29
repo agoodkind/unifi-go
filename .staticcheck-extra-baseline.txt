@@ -1,4 +1,5 @@
-# staticcheck-extra: generated_at=2026-11-10T10:28:54Z
+# staticcheck-extra: generated_at=2026-12-29T03:45:52Z
+internal/synccli/run.go:51:1: doc_structure: replace the Go code with a real example of the data the function accepts or returns, such as a struct literal, a map or slice literal, a JSON or YAML document, a string or number, or the exact output text	# staticcheck-extra:first_added=2026-12-29T03:45:52Z last_seen=2026-12-29T03:45:52Z
 cmd/unifi-fixture/main.go:13:1: commandentry: delegate implementation to an importable package [id=4d3687826c976ffa49fbf02db8ef21df:1]	# staticcheck-extra:first_added=2026-11-09T03:05:37Z last_seen=2026-11-10T10:28:54Z
 cmd/unifi-go/importcontroller.go:101:1: commandentry: delegate implementation to an importable package [id=1d35e2a7422c1da3cc6aee14bbf9aee9:1]	# staticcheck-extra:first_added=2026-11-09T06:16:03Z last_seen=2026-11-10T10:28:54Z
 cmd/unifi-go/importcontroller.go:26:1: commandentry: delegate implementation to an importable package [id=f41ef6d35a641f208e09d77b7af68b84:1]	# staticcheck-extra:first_added=2026-11-09T06:16:03Z last_seen=2026-11-10T10:28:54Z
